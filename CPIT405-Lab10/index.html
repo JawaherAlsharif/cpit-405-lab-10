@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Power Function Demo</title>
+    <script>
+        function sendRequest() {
+            let xhttp = new XMLHttpRequest();
+            xhttp.onreadystatechange = function () {
+                if (this.readyState == 4 && this.status == 200) {
+                    document.getElementById("result").innerHTML = this.responseText;
+                }
+            };
+
+            let a = document.getElementById("num1").value;
+            let b = document.getElementById("num2").value;
+
+            xhttp.open("GET", "server.php?x=" + a + "&y=" + b, true);
+            xhttp.send();
+        }
+    </script>
+</head>
+<body>
+    <h2>Power Function</h2>
+
+    <label>Base:</label>
+    <input type="number" id="num1"><br><br>
+
+    <label>Exponent:</label>
+    <input type="number" id="num2"><br><br>
+
+    <button onclick="sendRequest()">Calculate</button>
+
+    <p id="result"></p>
+</body>
+</html>
